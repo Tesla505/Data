@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CO2 Emissions Interactive Explorer</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>CO2 Emissions Interactive Explorer</h1>
+
+<div class="report-link">
+    <a href="report.html" target="_blank">📄 View Project Report</a>
+</div>
+
+<div class="dashboard">
+    <!-- Control Panel -->
+    <div class="control-panel">
+        <div class="control-group">
+            <label>Metric:</label>
+            <select id="metricSelect">
+                <option value="absolute">Absolute Emissions</option>
+                <option value="growth">Growth Rate (%)</option>
+                <option value="cumulative">Cumulative Emissions</option>
+                <option value="average">Average Emissions</option>
+            </select>
+        </div>
+        
+        <div class="control-group">
+            <label>Country Groups:</label>
+            <select id="groupSelect">
+                <option value="none">No Grouping</option>
+                <option value="developed">Developed vs Developing</option>
+                <option value="size">By Emission Size</option>
+                <option value="region">By Region</option>
+            </select>
+        </div>
+        
+        <div class="control-group">
+            <label>Search:</label>
+            <input type="text" id="searchInput" placeholder="Country or year...">
+        </div>
+        
+        <div class="control-group">
+            <label>Compare Mode:</label>
+            <button id="compareBtn" class="toggle-btn">OFF</button>
+        </div>
+        
+        <div class="control-group">
+            <label>Theme:</label>
+            <button id="themeBtn" class="toggle-btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        </div>
+        
+        <div class="control-group">
+            <button id="playBtn">Play Animation</button>
+            <button id="resetZoom">Reset Zoom</button>
+            <button id="autoInsight">Auto Insights</button>
+        </div>
+    </div>
+
+    <!-- Main Chart Area -->
+    <div class="main-chart">
+        <div id="brush-info" class="brush-info">Select a time range by brushing on the chart</div>
+        <svg id="chart" width="900" height="500"></svg>
+        <div id="tooltip"></div>
+    </div>
+
+    <!-- Side Panel -->
+    <div class="side-panel">
+        <div id="insights" class="insights-panel">
+            <h3>Insights</h3>
+            <p id="story">Explore how CO₂ emissions evolved from 2000–2019. Hover for details, zoom to focus, and click legend to compare countries.</p>
+        </div>
+        
+        <div id="derived-metrics" class="metrics-panel">
+            <h3>Derived Metrics</h3>
+            <div id="metrics-content"></div>
+        </div>
+        
+        <div id="compare-view" class="compare-panel" style="display: none;">
+            <h3>Comparison View</h3>
+            <div class="compare-controls">
+                <label>Select Year:</label>
+                <select id="compareYearSelect"></select>
+            </div>
+            <svg id="compareChart" width="400" height="300"></svg>
+        </div>
+    </div>
+
+    <!-- Bottom Charts -->
+    <div class="bottom-charts">
+        <div class="chart-container">
+            <h3>Year Comparison</h3>
+            <svg id="barChart" width="440" height="300"></svg>
+        </div>
+        <div class="chart-container">
+            <h3>Trend Analysis</h3>
+            <svg id="trendChart" width="440" height="300"></svg>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
